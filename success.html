@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you — AntiFraudTool</title>
+<style>
+  :root { color-scheme: light; }
+  body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 3rem auto; padding: 0 1rem; color: #1a1d21; line-height: 1.6; }
+  h1 { font-size: 1.5rem; }
+  .muted { color: #5c6470; }
+  code { background: #f1f3f5; padding: .1rem .3rem; border-radius: 4px; }
+  .card { border: 1px solid #e3e6ea; border-radius: 10px; padding: 1.25rem; margin: 1rem 0; }
+  a { color: #1c64f2; }
+</style>
+</head>
+<body>
+<h1>Purchase received — check your email</h1>
+<p class="muted">Stripe redirects here after checkout. The receipt and the <code>.lic</code> claim envelope go to the email address on the payment.</p>
+<div class="card">
+<h2>Next steps</h2>
+<ol>
+<li>Open the Stripe receipt email — it carries your <strong>Matter ID</strong> and the claim envelope (legal §V mandatory linkage).</li>
+<li>Launch AntiFraudTool → <strong>Settings → License</strong> → paste the envelope → <strong>Activate</strong>.</li>
+<li>Run a scan: the Court-Admissible Report unlock applies to every report from this matter.</li>
+</ol>
+</div>
+<p class="muted">No email yet? The receipt may take a minute — re-issue by email from the tool if it never arrives.</p>
+<p><a href="https://calioses.github.io/audit-tool-releases/">← Back to store</a></p>
+<script>
+  // Strip the checkout session id from the URL for a clean link.
+  if (location.search) history.replaceState(null, "", location.pathname);
+</script>
+</body>
+</html>
