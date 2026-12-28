@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>audit_tool — healthcare fraud screening for the court room</title>
+<style>
+  :root { color-scheme: light; }
+  body { font: 16px/1.55 system-ui, sans-serif; margin: 0 auto; max-width: 52rem; padding: 2rem 1rem; color: #1a1a1a; }
+  h1 { font-size: 1.7rem; margin-bottom: .2rem; }
+  .sub { color: #555; margin-top: 0; }
+  .cta { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0; }
+  .cta a { flex: 1 1 14rem; text-align: center; padding: .9rem 1rem; border-radius: 8px; text-decoration: none; font-weight: 600; }
+  .free { background: #f0f0f0; color: #1a1a1a; }
+  .paid { background: #7a1f1f; color: #fff; }
+  code, .mono { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+  .verify { background: #f7f7f7; border: 1px solid #ddd; border-radius: 6px; padding: .6rem .8rem; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border: 1px solid #ddd; padding: .4rem .6rem; text-align: left; }
+  footer { margin-top: 2.5rem; color: #666; font-size: .9rem; border-top: 1px solid #eee; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<h1>audit_tool</h1>
+<p class="sub">Healthcare-fraud screening for investigation folders → a court-presentable forensic PDF. Windows x64, single static binary, fully offline.</p>
+
+<div class="cta">
+  <a class="free" href="https://github.com/Calioses/audit-tool-releases/releases/latest">Free download — RESEARCH EDITION</a>
+  <a class="paid" href="https://stripe.com/calioses">$500 — Court-Admissible Report unlock</a>
+</div>
+
+<h2>Verify the binary</h2>
+<p>Code-signed with Azure Artifact Signing (Authenticode). Integrity also rests on the SHA-256 in <code>INTEGRITY_MANIFEST.txt</code>; the release ships <code>SHA256.txt</code>:</p>
+<pre class="verify mono">Get-FileHash .\audit_tool.exe -Algorithm SHA256</pre>
+
+<h2>System requirements</h2>
+<ul>
+  <li>Windows 10/11 x64 · ~40 MB free disk · no runtime installs.</li>
+  <li><strong>Smart App Control "On"</strong> — store releases are code-signed (Azure Artifact Signing), so the unsigned-binary block does not apply.</li>
+</ul>
+
+<h2>What the $500 unlock is</h2>
+<p>One receipt order # unlocks one case DB hash: the watermark drops, the report prints <code>LICENSED - EVIDENTIARY COPY</code>, and full exhibits + CSVs appear. Honor-system receipt model: the report is admissible <strong>only when the purchase receipt is attached</strong>; neither payment nor an order number confers admissibility or certifies findings. Screening-grade review leads — not determinations.</p>
+
+<h2>Docs</h2>
+<table>
+  <tr><td><a href="../tester-quick-start.html">Quick start</a></td><td>one page from download to first report</td></tr>
+  <tr><td><a href="../beta-disclosure.html">Beta disclosure</a></td><td>one-page legal scope</td></tr>
+  <tr><td><a href="../TERMS.html">Terms</a> · <a href="../REFUND.html">Refund</a> · <a href="../PRIVACY.html">Privacy</a></td><td>14-day refund window · offline, PHI never leaves the machine</td></tr>
+</table>
+
+<h2 id="faq">FAQ</h2>
+<dl>
+  <dt><strong>Verdict or screening?</strong></dt>
+  <dd>Screening. Every flag is a statistical anomaly for a human to verify against records — “intent to defraud” stays with the legal team.</dd>
+  <dt><strong>Does it need the internet?</strong></dt>
+  <dd>No. Single static Windows binary, fully offline; PHI never leaves the machine.</dd>
+  <dt><strong>What makes a report court-admissible?</strong></dt>
+  <dd>The $500 Court-Admissible Report unlock: the Stripe Purchase Receipt must explicitly feature a matching SHA-256 hash and a valid Matter ID. Tiers $500 / $5,000 / $100,000.</dd>
+  <dt><strong>Refunds?</strong></dt>
+  <dd>14-day window — see <a href="../REFUND.html">REFUND.html</a>.</dd>
+  <dt><strong>SmartScreen / Smart App Control?</strong></dt>
+  <dd>Code-signed with Azure Artifact Signing; <code>SHA256.txt</code> + <code>INTEGRITY_MANIFEST.txt</code> verify integrity. Smart App Control “On” accepts signed releases.</dd>
+  <dt><strong>What version is installed?</strong></dt>
+  <dd>Explorer “File version” shows <code>82.0.0</code> — a frozen placeholder (winresgen was dropped in v83.0). The authoritative version is <code>audit_tool.exe version</code> or the console About.</dd>
+  <dt><strong>How-to questions?</strong></dt>
+  <dd>GitHub Discussions on the <a href="https://github.com/Calioses/audit-tool-releases">releases repo</a>.</dd>
+</dl>
+
+<footer>
+  Beta grade · closed source (binary public, source private) · tiers $500 / $5,000 / $100,000 ·
+  <a href="https://github.com/Calioses/audit-tool-releases">Releases</a> ·
+  <a href="#faq">FAQ / Discussions</a>
+</footer>
+</body>
+</html>
