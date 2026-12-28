@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — audit_tool</title>
+<style>
+  :root { color-scheme: light; }
+  body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 auto; max-width: 52rem; padding: 2rem 1.25rem 3rem; color: #1a1a1a; }
+  h1 { font-size: 1.7rem; margin: 0 0 .6rem; }
+  h2 { font-size: 1.25rem; margin: 1.8rem 0 .5rem; border-bottom: 1px solid #e3e3e3; padding-bottom: .2rem; }
+  h3 { font-size: 1.05rem; margin: 1.3rem 0 .4rem; }
+  p { margin: .6rem 0; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: #f4f4f4; border: 1px solid #e6e6e6; border-radius: 4px; padding: .05em .3em; }
+  pre { background: #f7f7f7; border: 1px solid #e0e0e0; border-radius: 6px; padding: .7rem .9rem; overflow-x: auto; }
+  pre code { background: none; border: 0; padding: 0; }
+  blockquote { margin: .8rem 0; padding: .5rem .9rem; border-left: 3px solid #7a1f1f; background: #fbf7f7; color: #333; }
+  ul { margin: .6rem 0; padding-left: 1.4rem; }
+  li { margin: .25rem 0; }
+  table { border-collapse: collapse; width: 100%; margin: .8rem 0; }
+  th, td { border: 1px solid #ddd; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  thead th { background: #f0f0f0; }
+  hr { border: 0; border-top: 1px solid #e3e3e3; margin: 1.6rem 0; }
+  a { color: #7a1f1f; }
+  .back { margin-top: 2.5rem; border-top: 1px solid #eee; padding-top: 1rem; color: #666; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Privacy — audit_tool</h1>
+<p><strong>Fully offline.</strong> No phone-home, no telemetry, no cloud, no accounts.</p>
+<h2>Your data stays yours</h2>
+<ul>
+<li>The case database is a <strong>local SQLite file</strong> (<code>fraud.db</code> or <code>--db &lt;path&gt;</code>). Your PHI never leaves your machine.</li>
+<li>Shared/sync-folder databases (OneDrive/Dropbox/UNC): the tool probes after open and <strong>warns</strong> (never refuses) with three fallbacks — file-based CASE.json bundles, local disk, or <code>PRAGMA journal_mode=DELETE</code> (docs/tester-quick-start.md).</li>
+</ul>
+<h2>Local files the tool writes</h2>
+<ul>
+<li><code>errors.log</code> — non-fatal anomalies only (never fatal errors).</li>
+<li><code>ERROR_REPORT.json</code> / <code>FEEDBACK_LOG.jsonl</code> — crash + feedback reports, scrubbed by an allow-list (paths, SSNs, and similar redacted before anything is stored). Submission — GitHub PR or email — is user-initiated, never automatic.</li>
+<li><code>INTEGRITY_MANIFEST.txt</code> + <code>METHODOLOGY.txt</code> — per-run integrity + methodology disclosures, written next to the report.</li>
+</ul>
+<h2>Network</h2>
+<p>Only when you ask for it: <code>feeds</code> fetches external reference packs at fetch time (the offline path is the seeded packs + <code>seeds --snapshot</code>). The GUI&#39;s optional SMTP send (suggest/outbox) dials only when you configure an account and press send.</p>
+<h2>Beta disclosure</h2>
+<p>Beta-grade software, provided as-is; see <code>DISCLOSURE.md</code> (one-page legal scope) and <code>TERMS.md</code>.</p>
+
+<p class="back"><a href="./">← audit_tool store</a> · <a href="../">docs index</a></p>
+</body>
+</html>
