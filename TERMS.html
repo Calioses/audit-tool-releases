@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Use — audit_tool</title>
+<style>
+  :root { color-scheme: light; }
+  body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 auto; max-width: 52rem; padding: 2rem 1.25rem 3rem; color: #1a1a1a; }
+  h1 { font-size: 1.7rem; margin: 0 0 .6rem; }
+  h2 { font-size: 1.25rem; margin: 1.8rem 0 .5rem; border-bottom: 1px solid #e3e3e3; padding-bottom: .2rem; }
+  h3 { font-size: 1.05rem; margin: 1.3rem 0 .4rem; }
+  p { margin: .6rem 0; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: #f4f4f4; border: 1px solid #e6e6e6; border-radius: 4px; padding: .05em .3em; }
+  pre { background: #f7f7f7; border: 1px solid #e0e0e0; border-radius: 6px; padding: .7rem .9rem; overflow-x: auto; }
+  pre code { background: none; border: 0; padding: 0; }
+  blockquote { margin: .8rem 0; padding: .5rem .9rem; border-left: 3px solid #7a1f1f; background: #fbf7f7; color: #333; }
+  ul { margin: .6rem 0; padding-left: 1.4rem; }
+  li { margin: .25rem 0; }
+  table { border-collapse: collapse; width: 100%; margin: .8rem 0; }
+  th, td { border: 1px solid #ddd; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  thead th { background: #f0f0f0; }
+  hr { border: 0; border-top: 1px solid #e3e3e3; margin: 1.6rem 0; }
+  a { color: #7a1f1f; }
+  .back { margin-top: 2.5rem; border-top: 1px solid #eee; padding-top: 1rem; color: #666; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Terms of Use — audit_tool</h1>
+<p><strong>Canonical source:</strong> <code>legal.go</code> (TermsIntro + Master Agreement §I–V). This file is the store-page mirror; <code>legal.go</code> governs.</p>
+<h2>What you are buying</h2>
+<ul>
+<li><strong>The deliverable is software + report format, not a certified audit.</strong> audit_tool screens billing records with nine hard detectors + 174 review-grade checks and renders a court-presentable forensic PDF. Every flag is a statistical anomaly for a human to verify against physical records (screening-grade review leads, not determinations).</li>
+<li><strong>Tiers:</strong> Professional Evidentiary <strong>$500</strong> (per-hash court-admissible unlock) · Certified Case <strong>$5,000</strong> · Enterprise <strong>$100,000</strong>.</li>
+<li><strong>Unlock mechanics (L0, honor-system):</strong> pay via the Stripe Payment Link → receipt order # → Settings → License activation. A typo&#39;d order # still unlocks (non-fail-closed, disclosed as beta-grade). Per-matter <code>.lic</code> files (L1, fail-closed) are issued on request.</li>
+</ul>
+<h2>Admissibility (canonical disclosure string)</h2>
+<p>Honor-system receipt model: the report is admissible <strong>only when the purchase receipt is attached</strong>; neither payment nor an order number confers admissibility or certifies findings. The Stripe Purchase Receipt is the Proof of Authorization; one hash, one case (anti-batching).</p>
+<h2>Refund posture</h2>
+<p>See <code>REFUND.md</code> in brief: a 14-day window from purchase, for the chargeback-risk case of a buyer expecting a &#34;certified deliverable&#34; and receiving a screening-grade bundle.</p>
+<h2>Data &amp; privacy</h2>
+<p>Fully offline: no phone-home, no telemetry, no cloud. Your PHI never leaves your machine. See <code>PRIVACY.md</code>.</p>
+<h2>Liability &amp; warranty</h2>
+<p>As-is, beta-grade. Agreement §IV: the author is not liable for legal outcomes resulting from the use of this data. §V: signed binary (Azure Artifact Signing) — verify the SHA-256 in <code>INTEGRITY_MANIFEST.txt</code>.</p>
+
+<p class="back"><a href="./">← audit_tool store</a> · <a href="../">docs index</a></p>
+</body>
+</html>
