@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beta disclosure — audit_tool</title>
+<style>
+  :root { color-scheme: light; }
+  body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 auto; max-width: 52rem; padding: 2rem 1.25rem 3rem; color: #1a1a1a; }
+  h1 { font-size: 1.7rem; margin: 0 0 .6rem; }
+  h2 { font-size: 1.25rem; margin: 1.8rem 0 .5rem; border-bottom: 1px solid #e3e3e3; padding-bottom: .2rem; }
+  h3 { font-size: 1.05rem; margin: 1.3rem 0 .4rem; }
+  p { margin: .6rem 0; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: #f4f4f4; border: 1px solid #e6e6e6; border-radius: 4px; padding: .05em .3em; }
+  pre { background: #f7f7f7; border: 1px solid #e0e0e0; border-radius: 6px; padding: .7rem .9rem; overflow-x: auto; }
+  pre code { background: none; border: 0; padding: 0; }
+  blockquote { margin: .8rem 0; padding: .5rem .9rem; border-left: 3px solid #7a1f1f; background: #fbf7f7; color: #333; }
+  ul { margin: .6rem 0; padding-left: 1.4rem; }
+  li { margin: .25rem 0; }
+  table { border-collapse: collapse; width: 100%; margin: .8rem 0; }
+  th, td { border: 1px solid #ddd; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  thead th { background: #f0f0f0; }
+  hr { border: 0; border-top: 1px solid #e3e3e3; margin: 1.6rem 0; }
+  a { color: #7a1f1f; }
+  .back { margin-top: 2.5rem; border-top: 1px solid #eee; padding-top: 1rem; color: #666; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Beta disclosure — audit_tool</h1>
+<p>The one-page legal scope for beta testers. Full terms live in the binary: the Y/N gate at first run and Master Agreement §§I–V (single source: <code>legal.go</code>, verbatim — never retyped).</p>
+<h2>Scope &amp; disclaimer (verbatim)</h2>
+<blockquote>This tool identifies mathematical and statistical anomalies in raw EDI data.
+It is a forensic aid, not a legal verdict. The user is responsible for
+verifying findings against physical medical records. Purchase of a
+Professional License constitutes an agreement that the author is not liable
+for legal outcomes resulting from the use of this data.</blockquote>
+<h2>Licensing &amp; admissibility</h2>
+<ul>
+<li>Tiers: Professional Evidentiary <strong>$500</strong> | Certified Case <strong>$5,000</strong> | Enterprise <strong>$100,000</strong>.</li>
+<li>Unlicensed runs: report status <code>INADMISSIBLE - RESEARCH ONLY</code>, RESEARCH EDITION watermark.</li>
+<li>Licensed runs (Settings → License): <code>LICENSED - EVIDENTIARY COPY</code>. The email receipt is the Proof of Authorization; one hash, one case (anti-batching rule applies).</li>
+<li>Beta TXNs are issued by the vendor under the same honor-system model.</li>
+<li><strong>Store URL</strong>: <code>LicenseFooter</code>/<code>StripeURL</code> = <code>https://calioses.github.io/audit-tool-releases/</code> (live); licensed runs disclose it in <code>METHODOLOGY.txt</code> §39.</li>
+</ul>
+<h2>Code signing &amp; authenticity (verbatim, Agreement §V)</h2>
+<blockquote>The software used to generate this report is a <strong>single static Go binary
+code-signed with Azure Artifact Signing (Authenticode)</strong>. Users must verify the
+<strong>SHA-256 Executable Hash</strong> listed in the <code>INTEGRITY_MANIFEST.txt</code> before
+relying on these findings for formal testimony.</blockquote>
+<p>Beta binaries: verify the release <code>SHA256.txt</code> the same way. The v57.0 Authenticode signature answers SmartScreen; the hash remains for the case DB.</p>
+<p>The PE version resource is frozen at <code>82.0.0</code> (winresgen was dropped in v83.0); Explorer &#34;File version&#34; is a placeholder — <code>audit_tool.exe version</code> is authoritative.</p>
+<h2>Data handling</h2>
+<ul>
+<li><strong>Fully offline</strong>: no phone-home, no telemetry, no cloud. The case database is a local SQLite file.</li>
+<li>Your PHI never leaves your machine.</li>
+<li>Crash/error reports (<code>ERROR_REPORT.json</code>) and feedback (<code>FEEDBACK_LOG.jsonl</code>) are local files, scrubbed by an allow-list (paths, SSNs, and similar are redacted before anything is stored). Submission — GitHub PR or email — is user-initiated, never automatic.</li>
+</ul>
+<h2>Liability (Agreement §IV, summary)</h2>
+<p>The author is not a law firm, a CPA, or a medical billing entity. The tool is a mathematical forensic aid: it identifies what occurred (statistical outliers), not why (legal intent). Establishing intent remains the sole burden of the legal team. By using the report you agree to hold the author harmless from legal outcomes, sanctions, or Daubert challenges.</p>
+<h2>No warranty</h2>
+<p>Beta software, provided as-is: no uptime or compatibility guarantee. Known limits are listed in <code>QUICK_START.md</code>.</p>
+
+<p class="back"><a href="./">← audit_tool store</a> · <a href="../">docs index</a></p>
+</body>
+</html>
