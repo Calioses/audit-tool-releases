@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tester quick start — audit_tool (beta)</title>
+<style>
+  :root { color-scheme: light; }
+  body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 auto; max-width: 52rem; padding: 2rem 1.25rem 3rem; color: #1a1a1a; }
+  h1 { font-size: 1.7rem; margin: 0 0 .6rem; }
+  h2 { font-size: 1.25rem; margin: 1.8rem 0 .5rem; border-bottom: 1px solid #e3e3e3; padding-bottom: .2rem; }
+  h3 { font-size: 1.05rem; margin: 1.3rem 0 .4rem; }
+  p { margin: .6rem 0; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: #f4f4f4; border: 1px solid #e6e6e6; border-radius: 4px; padding: .05em .3em; }
+  pre { background: #f7f7f7; border: 1px solid #e0e0e0; border-radius: 6px; padding: .7rem .9rem; overflow-x: auto; }
+  pre code { background: none; border: 0; padding: 0; }
+  blockquote { margin: .8rem 0; padding: .5rem .9rem; border-left: 3px solid #7a1f1f; background: #fbf7f7; color: #333; }
+  ul { margin: .6rem 0; padding-left: 1.4rem; }
+  li { margin: .25rem 0; }
+  table { border-collapse: collapse; width: 100%; margin: .8rem 0; }
+  th, td { border: 1px solid #ddd; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  thead th { background: #f0f0f0; }
+  hr { border: 0; border-top: 1px solid #e3e3e3; margin: 1.6rem 0; }
+  a { color: #7a1f1f; }
+  .back { margin-top: 2.5rem; border-top: 1px solid #eee; padding-top: 1rem; color: #666; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Tester quick start — audit_tool (beta)</h1>
+<p>One page from download to first report. No build tools, no accounts, no network — the tool is a single static Windows binary that works fully offline.</p>
+<h2>What it is</h2>
+<p>audit_tool ingests healthcare billing records (EDI 837/835, CSV/XLSX/JSON/XML, HL7, DOCX/RTF/EML, PDF-with-text, and mixed investigation folders), screens them with nine hard detectors + 174 review-grade checks (+3 hard-tier), and produces a court-presentable PDF report with per-flag provenance. It is a forensic screening aid: every flag is a statistical anomaly for a human to verify against records — not a verdict.</p>
+<h2>What&#39;s in the box</h2>
+<table>
+<thead><tr><th>File</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>audit_tool.exe</code></td><td>The tool (single binary; no installer, no dependencies)</td></tr>
+<tr><td><code>samples/onboarding/claims.csv</code></td><td>Five-row sample that fires the Duplicate Billing detector</td></tr>
+<tr><td><code>samples/fraud_cases/</code></td><td>Full fixture set (one case per detector)</td></tr>
+<tr><td><code>QUICK_START.md</code></td><td>This page</td></tr>
+<tr><td><code>DISCLOSURE.md</code></td><td>Legal scope + licensing one-pager</td></tr>
+<tr><td><code>SHA256.txt</code></td><td>Executable hash — verify before running</td></tr>
+<tr><td><code>seed-baseline.csv</code></td><td>Seed vintage baseline — TestSeedBaselineFresh verifies the shipped maps against it</td></tr>
+</tbody></table>
+<h2>Requirements</h2>
+<ul>
+<li>Windows 10/11, 64-bit.</li>
+<li>~40 MB free disk for a case DB + report outputs.</li>
+<li>Nothing else. No Go, no Python, no database server, no internet.</li>
+</ul>
+<h2>1. Verify the download</h2>
+<p>PowerShell, in the unzipped folder:</p>
+<pre><code>Get-FileHash .\audit_tool.exe -Algorithm SHA256</code></pre>
+<p>Compare with <code>SHA256.txt</code>. A mismatch means: don&#39;t run it — re-download or ask the vendor.</p>
+<h2>2. First report (two minutes)</h2>
+<p>.\audit_tool.exe            # launches the console in the browser</p>
+<h1>Scan folder → samples\onboarding → Start scan (ingest → detect → report → hash)</h1>
+<ul>
+<li>First launch asks you to accept Terms on the Terms page (the Scan page links it).</li>
+<li>The scan pipeline = ingest → detect → report → dashboard → hash, one run folder.</li>
+<li>Activate a license on the Settings page to upgrade the run: the PDF drops the RESEARCH EDITION watermark and becomes the evidentiary copy. Beta TXNs are issued by the vendor (honor-system receipt model — see <code>DISCLOSURE.md</code>).</li>
+</ul>
+<h2>3. What you get in <code>out\</code></h2>
+<table>
+<thead><tr><th>Artifact</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td><code>report.pdf</code></td><td>Court apparatus: caption block, page numbers, per-exhibit methodology, hard vs likely sections, integrity certificate</td></tr>
+<tr><td><code>ALERT_SHEET.csv</code></td><td>Every flag, one row, with <code>flag_ref</code> + source files</td></tr>
+<tr><td><code>METHODOLOGY.txt</code></td><td>Exact thresholds and seeds behind every flag</td></tr>
+<tr><td><code>INTEGRITY_MANIFEST.txt</code></td><td>SHA-256 anchors for inputs, DB, and outputs</td></tr>
+<tr><td><code>DQ_REPORT.txt</code></td><td>Data-quality triage of what was ingested</td></tr>
+<tr><td><code>REVIEW_QUEUE.txt</code></td><td>Scans/text notes routed to human review (no OCR)</td></tr>
+<tr><td><code>PROVIDER_ROLLUP.csv</code></td><td>Providers ranked by RiskScore (licensed runs)</td></tr>
+</tbody></table>
+<h2>4. Read the flags right</h2>
+<ul>
+<li><strong>Hard</strong> detectors are arithmetic facts (NPI check digits, duplicates, unit caps, impossible days).</li>
+<li><strong>Likely</strong> checks are review-grade statistical signals (peer z-scores, Benford deviation, threshold-avoidance bands).</li>
+<li>Every flag names its source document. Verify against records before any use.</li>
+</ul>
+<h2>5. Work the case</h2>
+<p>The docket lives in the case DB — query flags with the SQL console. Validate (precision/recall/F1 on labeled fixtures) and the seed-baseline drift check (TestSeedBaselineFresh) run inside the test suite; the case-note/evidence surface lives in the store/analysis library.</p>
+<h2>Reference data freshness</h2>
+<p>The bundled reference seeds are frozen at vintage 2026-12-28 (96 families). The drift self-test verifies the shipped maps: TestSeedBaselineFresh compares them against <code>seed-baseline.csv</code> (ships at the zip root). Refresh cadence: after any seed-map edit, re-run <code>go run ./tools/seedrefresh</code> and re-baseline; drop a refs pack (OIG LEIE, PECOS, SAM.gov, NDC, Part D prescriber, Care Compare) into the data root <code>refs/</code> — a scan applies it automatically when a manifest is present. Testers need no action — the release ships with the vintage it was stamped with.</p>
+<h2>Feedback</h2>
+<p>Console → Inbox → Send (false-positive/issue/idea/suggestion)</p>
+<p>Appends a redacted false-positive/issue/idea to <code>FEEDBACK_LOG.jsonl</code> and offers a GitHub PR or email. The console Inbox carries the same feedback + error-reporting surface. Beta feedback inbox: <code>feedback@calioses.com</code>.</p>
+<h2>Known limits (disclosed)</h2>
+<ul>
+<li><strong>No OCR</strong> — scanned documents route to the review queue, never to the claims table.</li>
+<li><strong>Screening, not verdict</strong> — the tool establishes what occurred statistically, not intent (&#34;intent to defraud&#34; stays with the legal team).</li>
+<li><strong>Sync folders</strong> — a case DB on OneDrive/Dropbox can collide with SQLite WAL; keep case DBs on local disk and share <code>CASE.json</code> bundles.</li>
+<li><strong>Signed binary</strong> (Azure Artifact Signing, v57.0) — the Authenticode signature answers SmartScreen; <code>SHA256.txt</code> remains for the case DB.</li>
+<li><strong>Frozen PE version resource</strong> (winresgen dropped v83.0) — Explorer &#34;File version&#34; stays <code>82.0.0</code>; <code>audit_tool.exe version</code> (or the console About) is authoritative.</li>
+</ul>
+
+<p class="back"><a href="./">← audit_tool store</a> · <a href="../">docs index</a></p>
+</body>
+</html>
